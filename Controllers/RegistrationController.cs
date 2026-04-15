@@ -24,7 +24,6 @@ namespace ClubManagementSystem.Controllers
         public IActionResult Index(RegistrationViewModel vm)
         {
             List<Registration> registrations;
-
             if (string.IsNullOrEmpty(vm.SearchName))
             {
                 registrations = _registrationRepo.GetAll();
@@ -35,7 +34,11 @@ namespace ClubManagementSystem.Controllers
                                 .Where(r => r.Member.Name.Contains(vm.SearchName))
                                 .ToList();
             }
-
+            foreach (var item in registrations)
+            {
+                item.Member = _memberRepo.GetById(item.MemberId);
+                item.Activity = _activityRepo.GetById(item.ActivityId);
+            }
             return View(registrations);
         }
 

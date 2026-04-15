@@ -70,17 +70,15 @@ namespace ClubManagementSystem.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult Edit(int id, Member mb)
         {
-            var a = _member.GetById(id);
-            if (a == null)
+            try
+            {
+                _member.UpdateObject(mb);
+                return RedirectToAction(nameof(Index));
+            }
+            catch
             {
                 return NotFound();
             }
-            if (!ModelState.IsValid)
-            {
-                return NotFound();
-            }
-            _member.UpdateObject(mb);
-            return RedirectToAction(nameof(Index));
         }
 
         // GET: MemberController/Delete/5
